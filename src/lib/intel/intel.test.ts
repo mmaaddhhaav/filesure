@@ -120,7 +120,7 @@ describe('data-quality findings (the nine from the Stage 1 audit)', () => {
     const q4 = issues.find((i) => i.id === 'Q4')!;
     expect(q4.filingIds).toEqual(['S1166', 'S1171']);
     expect(q4.whatHappened).toContain('+2.48%');
-    expect(q4.whatHappened).toContain('\u22125.40%');
+    expect(q4.whatHappened).toContain('−5.40%');
     expect(q4.linkedFy).toBe('2021-22');
   });
 
@@ -133,10 +133,10 @@ describe('data-quality findings (the nine from the Stage 1 audit)', () => {
   it('describes the unusual movement as-filed with a hypothesis, never fraud', () => {
     const q6 = issues.find((i) => i.id === 'Q6')!;
     expect(q6.severity).toBe('warning');
-    expect(q6.whatHappened).toContain('\u20B98,91,000');
+    expect(q6.whatHappened).toContain('₹8,91,000');
     expect(q6.whatHappened).toContain('98.60%');
     expect(q6.whatHappened).toContain('12,521.77%');
-    expect(q6.whatHappened).toContain('8.46% \u2192 8.64% \u2192 9.10%'); // margin continuity
+    expect(q6.whatHappened).toContain('8.46% → 8.64% → 9.10%'); // margin continuity
     expect(q6.whatHappened).toContain('possible unit mislabel');
     expect(q6.systemHandling).toContain('exactly as filed');
     for (const i of issues) expect(i.whatHappened + i.title + i.systemHandling).not.toMatch(/fraud/i);
@@ -222,7 +222,7 @@ describe('company story', () => {
     const firstProfit = story.find((e) => e.filingIds.includes('S1042'))!;
     expect(firstProfit.detail).toContain('first profitable year');
     const firstCr = story.find((e) => e.filingIds.includes('S1081'))!;
-    expect(firstCr.detail).toContain('\u20B91 crore');
+    expect(firstCr.detail).toContain('₹1 crore');
   });
 
   it('gives every event at least one traceable source or an explicit gap marker', () => {
@@ -251,8 +251,8 @@ describe('executive summary', () => {
     const joined = overview.summary.map((p) => p.text).join(' ');
     expect(joined).toContain('incorporated on 11 Jul 2016');
     expect(joined).toContain('first profit in FY 2017-18');
-    expect(joined).toContain('\u20B98.91-crore reading exists only as an explicitly labelled hypothetical');
-    expect(joined).toContain('\u20B946.00 L');
+    expect(joined).toContain('₹8.91-crore reading exists only as an explicitly labelled hypothetical');
+    expect(joined).toContain('₹46.00 L');
   });
 
   it('grounds the board statement in filings and never claims the present-day board', () => {
