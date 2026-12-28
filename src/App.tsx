@@ -98,7 +98,6 @@ function Product({ intel }: { intel: CompanyIntel }) {
     const chip = document.querySelector(`nav[aria-label="Report sections"] a[href="#${active}"]`);
     chip?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
   }, [active]);
-
   return (
     <div className="min-h-screen">
       <a
@@ -162,5 +161,7 @@ function Product({ intel }: { intel: CompanyIntel }) {
 }
 
 export default function App() {
-  return <ErrorBoundary>{intel ? <Product intel={intel} /> : <ErrorBoundary>{null}</ErrorBoundary>}</ErrorBoundary>;
+  return (
+    <ErrorBoundary>{intel ? <Product intel={intel} /> : <ErrorBoundary>{null}</ErrorBoundary>}</ErrorBoundary>
+  );
 }
