@@ -1,0 +1,94 @@
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/fraunces';
+@import 'tailwindcss';
+
+/*
+ * FileSure design system.
+ * Editorial-financial identity: warm paper surfaces, forest-green primary,
+ * charcoal ink, hairline warm borders, restrained amber warnings.
+ * Fraunces (display serif) for headlines; Inter for UI; system mono for IDs.
+ */
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+  --font-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
+
+  --color-paper: #faf7f1;
+  --color-paper-deep: #f4efe6;
+  --color-raised: #ffffff;
+  --color-ink: #27292c;
+  --color-ink-soft: #5d6167;
+  --color-ink-faint: #8f948f;
+  --color-line: #e7e2d7;
+  --color-line-strong: #d8d2c3;
+
+  --color-forest-900: #10281d;
+  --color-forest-800: #16382a;
+  --color-forest-700: #1d4d38;
+  --color-forest-600: #276047;
+  --color-forest-500: #35755a;
+  --color-forest-300: #a9c4b2;
+  --color-forest-100: #e4efe8;
+  --color-forest-50: #f1f6f2;
+
+  --color-warn-800: #7c4a0a;
+  --color-warn-700: #9a5b0c;
+  --color-warn-600: #b45309;
+  --color-warn-100: #faeeda;
+  --color-warn-50: #fdf6ec;
+
+  --color-danger-700: #9c3d2e;
+  --color-danger-600: #bf3d2c;
+  --color-danger-50: #fbeeeb;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6.5rem;
+  /* Absolute-positioned tooltips can extend past the viewport on narrow
+     screens; clip horizontally without creating a scroll container, so
+     position:sticky and anchor scrolling keep working. */
+  overflow-x: clip;
+}
+
+body {
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: #d5e5da;
+}
+
+/* Hide horizontal scrollbars on the mobile nav strip without losing scroll. */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-forest-600);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
